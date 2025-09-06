@@ -1,0 +1,81 @@
+[
+  {
+    "id": "TC01",
+    "title": "Page Load",
+    "description": "Verify that the login page loads successfully",
+    "viewport": "both",
+    "steps": [
+      { "action": "goto", "value": "/login" }
+    ],
+    "expected": "Login page should be visible"
+  },
+  {
+    "id": "TC02",
+    "title": "Valid Login (Desktop)",
+    "description": "User logs in with correct credentials",
+    "viewport": "desktop",
+    "steps": [
+      { "action": "goto", "value": "/login" },
+      { "action": "fill", "selector": "#username", "value": "testuser" },
+      { "action": "fill", "selector": "#password", "value": "password123" },
+      { "action": "click", "selector": "#loginBtn" }
+    ],
+    "expected": "User is redirected to dashboard"
+  },
+  {
+    "id": "TC03",
+    "title": "Invalid Login (Mobile)",
+    "description": "User enters incorrect credentials",
+    "viewport": "mobile",
+    "steps": [
+      { "action": "goto", "value": "/login" },
+      { "action": "fill", "selector": "#username", "value": "wronguser" },
+      { "action": "fill", "selector": "#password", "value": "wrongpass" },
+      { "action": "click", "selector": "#loginBtn" }
+    ],
+    "expected": "Error message is displayed"
+  },
+  {
+    "id": "TC04",
+    "title": "Responsive Design",
+    "description": "Ensure login page adapts correctly to screen sizes",
+    "viewport": "both",
+    "steps": [
+      { "action": "goto", "value": "/login" }
+    ],
+    "expected": "Page layout is responsive"
+  },
+  {
+    "id": "TC05",
+    "title": "Forgot Password Link",
+    "description": "Check if the 'Forgot Password' link navigates correctly",
+    "viewport": "desktop",
+    "steps": [
+      { "action": "goto", "value": "/login" },
+      { "action": "click", "selector": "#forgotPwdLink" }
+    ],
+    "expected": "Login page should be visible"
+  },
+  {
+    "id": "TC06",
+    "title": "Remember Me Checkbox",
+    "description": "Check if 'Remember Me' checkbox can be selected",
+    "viewport": "both",
+    "steps": [
+      { "action": "goto", "value": "/login" },
+      { "action": "click", "selector": "#rememberMe" }
+    ],
+    "expected": "Login page should be visible"
+  },
+  {
+    "id": "TC07",
+    "title": "Empty Credentials Submission",
+    "description": "Verify submitting login with empty username and password shows error",
+    "viewport": "both",
+    "steps": [
+      { "action": "goto", "value": "/login" },
+      { "action": "click", "selector": "#loginBtn" }
+    ],
+    "expected": "Error message is displayed"
+  }
+]
